@@ -1,0 +1,1 @@
+Design based on Locus, Contribution, Radius. Deterministic logic. No AI runtime.

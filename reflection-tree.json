@@ -1,0 +1,278 @@
+{
+  "nodes": [
+    {
+      "id": "START",
+      "type": "start",
+      "text": "Good evening. Let's reflect on your day."
+    },
+    {
+      "id": "A1_Q1",
+      "parentId": "START",
+      "type": "question",
+      "text": "How did most situations feel today?",
+      "options": [
+        "I handled things",
+        "Things went wrong",
+        "Mixed",
+        "I felt stuck"
+      ]
+    },
+    {
+      "id": "A1_D1",
+      "parentId": "A1_Q1",
+      "type": "decision",
+      "rules": [
+        {
+          "if": [
+            "I handled things"
+          ],
+          "go": "A1_Q2_INT"
+        },
+        {
+          "if": [
+            "Things went wrong",
+            "I felt stuck"
+          ],
+          "go": "A1_Q2_EXT"
+        },
+        {
+          "if": [
+            "Mixed"
+          ],
+          "go": "A1_Q2_MIX"
+        }
+      ]
+    },
+    {
+      "id": "A1_Q2_INT",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "When something worked, why?",
+      "options": [
+        "My effort",
+        "Team support",
+        "Luck",
+        "Quick thinking"
+      ],
+      "signal": "axis1:internal"
+    },
+    {
+      "id": "A1_Q2_EXT",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "When things failed, what did you do?",
+      "options": [
+        "Tried fixing",
+        "Waited",
+        "Felt frustrated",
+        "Escalated"
+      ],
+      "signal": "axis1:external"
+    },
+    {
+      "id": "A1_Q2_MIX",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "What best describes your role today?",
+      "options": [
+        "Active problem-solving",
+        "Reactive",
+        "Mixed approach",
+        "Dependent"
+      ],
+      "signal": "axis1:internal"
+    },
+    {
+      "id": "A1_REF_INT",
+      "parentId": "A1_Q2_INT",
+      "type": "reflection",
+      "text": "You stayed involved in shaping outcomes \u2014 that's agency."
+    },
+    {
+      "id": "A1_REF_EXT",
+      "parentId": "A1_Q2_EXT",
+      "type": "reflection",
+      "text": "The day felt driven by circumstances. Still, you made choices \u2014 even small ones."
+    },
+    {
+      "id": "BRIDGE_1_2",
+      "parentId": "A1_REF_INT",
+      "type": "bridge",
+      "text": "Now shift focus \u2014 from control to contribution.",
+      "target": "A2_Q1"
+    },
+    {
+      "id": "BRIDGE_1_2B",
+      "parentId": "A1_REF_EXT",
+      "type": "bridge",
+      "text": "Let\u2019s look at what you gave today.",
+      "target": "A2_Q1"
+    },
+    {
+      "id": "A2_Q1",
+      "type": "question",
+      "text": "Which moment stands out?",
+      "options": [
+        "Helped someone",
+        "Focused on self",
+        "Deserved recognition",
+        "Did extra work"
+      ]
+    },
+    {
+      "id": "A2_D1",
+      "parentId": "A2_Q1",
+      "type": "decision",
+      "rules": [
+        {
+          "if": [
+            "Helped someone",
+            "Did extra work"
+          ],
+          "go": "A2_Q2_CON"
+        },
+        {
+          "if": [
+            "Deserved recognition",
+            "Focused on self"
+          ],
+          "go": "A2_Q2_ENT"
+        }
+      ]
+    },
+    {
+      "id": "A2_Q2_CON",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "How did you contribute?",
+      "options": [
+        "Helped actively",
+        "Shared knowledge",
+        "Supported team",
+        "Went extra mile"
+      ],
+      "signal": "axis2:contribution"
+    },
+    {
+      "id": "A2_Q2_ENT",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "What frustrated you most?",
+      "options": [
+        "Lack of recognition",
+        "Others slow",
+        "Too much work",
+        "No support"
+      ],
+      "signal": "axis2:entitlement"
+    },
+    {
+      "id": "A2_REF_CON",
+      "parentId": "A2_Q2_CON",
+      "type": "reflection",
+      "text": "Contribution builds value quietly \u2014 and consistently."
+    },
+    {
+      "id": "A2_REF_ENT",
+      "parentId": "A2_Q2_ENT",
+      "type": "reflection",
+      "text": "When expectations rise faster than contribution, frustration follows."
+    },
+    {
+      "id": "BRIDGE_2_3",
+      "parentId": "A2_REF_CON",
+      "type": "bridge",
+      "text": "Now, widen the lens \u2014 beyond yourself.",
+      "target": "A3_Q1"
+    },
+    {
+      "id": "BRIDGE_2_3B",
+      "parentId": "A2_REF_ENT",
+      "type": "bridge",
+      "text": "Let\u2019s step back and see the bigger picture.",
+      "target": "A3_Q1"
+    },
+    {
+      "id": "A3_Q1",
+      "type": "question",
+      "text": "Who was most impacted by your work today?",
+      "options": [
+        "Me",
+        "Team",
+        "Colleague",
+        "Customer"
+      ]
+    },
+    {
+      "id": "A3_D1",
+      "parentId": "A3_Q1",
+      "type": "decision",
+      "rules": [
+        {
+          "if": [
+            "Me"
+          ],
+          "go": "A3_Q2_SELF"
+        },
+        {
+          "if": [
+            "Team",
+            "Colleague",
+            "Customer"
+          ],
+          "go": "A3_Q2_OTH"
+        }
+      ]
+    },
+    {
+      "id": "A3_Q2_SELF",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "What mattered most today?",
+      "options": [
+        "My tasks",
+        "My stress",
+        "My goals",
+        "My workload"
+      ],
+      "signal": "axis3:self"
+    },
+    {
+      "id": "A3_Q2_OTH",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "How did others factor in?",
+      "options": [
+        "Team success",
+        "Helping others",
+        "Customer value",
+        "Shared goals"
+      ],
+      "signal": "axis3:others"
+    },
+    {
+      "id": "A3_REF_SELF",
+      "parentId": "A3_Q2_SELF",
+      "type": "reflection",
+      "text": "When everything centers on you, pressure feels heavier."
+    },
+    {
+      "id": "A3_REF_OTH",
+      "parentId": "A3_Q2_OTH",
+      "type": "reflection",
+      "text": "A wider perspective often brings clarity and meaning."
+    },
+    {
+      "id": "SUMMARY",
+      "parentId": "A3_REF_SELF",
+      "type": "summary",
+      "text": "Today you leaned {axis1.dominant}, {axis2.dominant}, and {axis3.dominant}. Small shifts tomorrow can change everything."
+    },
+    {
+      "id": "END",
+      "parentId": "SUMMARY",
+      "type": "end",
+      "text": "Good work today. See you tomorrow."
+    }
+  ]
+}
